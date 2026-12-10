@@ -16,6 +16,8 @@ class Inventory:
         return self
 
     def remove(self, name, qty):
+        if not isinstance(qty, int) or qty <= 0:
+            raise ValueError("Number must be a positive integer.")
         if name not in self.stock:
             raise KeyError("Name is not defined yet.")
         if self.stock[name] < qty:
