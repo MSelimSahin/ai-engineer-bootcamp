@@ -2,7 +2,7 @@ import time
 # exam corrections
 # C2)
 def normalize(values: list) -> list:
-    if values == []:
+    if not values:
         raise ValueError("Values must not be empty")
     lo, hi = min(values), max(values)
     if hi == lo:
