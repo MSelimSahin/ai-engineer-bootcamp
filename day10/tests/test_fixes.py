@@ -1,4 +1,4 @@
-from day10.fixes import *
+from day10.fixes import normalize, timer, check
 import pytest
 
 def test_normalize():
