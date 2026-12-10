@@ -10,22 +10,22 @@ Answers:
 
 - Precision = TP / (TP + FP)
 - Recall = TP / (TP + FN)
-- F1 = 2 _ Precision _ Recall / (Precision + Recall)
+- F1 = 2 x Precision x Recall / (Precision + Recall)
 
 Solved examples:
 
 - Precision = 8 / (8 + 2) = 0.8
 - Recall = 8 / (8 + 8) = 0.5
-- F1 = 2 _ 0.8 _ 0.5 / (0.8 + 0.5) = 8 / 13
+- F1 = 2 x 0.8 x 0.5 / (0.8 + 0.5) = 8 / 13
 
 2.
 
-- Bias (Underfitting): Happens when a model is too simple to capture the real pattern in the data. It's leading to errors on training and test sets.
+- Bias (Underfitting): Happens when a model is too simple to capture the real pattern in the data. It leads to errors on training and test sets.
 - Variance (Overfitting): Happens when a model is too complex and memorizes random noise in the training data. So it performs well on training data but not on new and unseen data.
-- k=1: The model is only capable of looking at 1 neighbour so it is underfitting.
-- k=51: The model captures and looks at 51 nearest neighbours which is leading to the model memorizing random noises in the data. (On a dataset with 3 species. Each with 50 samples. Total 150 data's)
+- k=1: The model is only capable of looking at 1 neighbour so it is capturing and memorizing random noises. So it is overfitting.
+- k=51: The model captures and looks at 51 nearest neighbours which is leading to the model capturing less data than it should be. So it is underfitting. (On a dataset with 3 species. Each with 50 samples. 150 samples in total.)
 
-3.  Data leakage happens when a data in test set accidentally enters the training set. Which leads to the model having more accurate predictions on test set than it will be in the real world.
+3.  Data leakage happens when data from the test set accidentally enters the training set. Which leads to the model having more accurate predictions on test set than it will be in the real world.
 
 4.  Generators save memory because they compute and yield only one item at a time rather than storing all the data in RAM at once.
 
@@ -45,7 +45,7 @@ print(next(g))
 print(list(g))
 ```
 
-The code outputs as the code below:
+The output is:
 
 ```python
 created
@@ -54,12 +54,12 @@ start
 [2]
 ```
 
-generator object gets created first at it's set to the variable called "g".
+generator object gets created first and it's assigned to the variable called "g".
 Then it prints "created".
 Then it prints "start" and the first yield in the function.
 Next and the final step is listing the second yield. Which outputs [2].
 
-My prediction was false because I thought print(list(g)) will output [s, t, a, r, t]
+My prediction was wrong because I thought print(list(g)) will output [s, t, a, r, t]
 But it was just [2].
 
 - B5 =
@@ -78,16 +78,16 @@ def greet(name, punct="!"):
 print(greet("selim", punct="?"))
 ```
 
-The code outputs as the code below:
+The output is:
 
 ```python
 HI SELIM?
 ```
 
-greet function is decorated by shout which uppercases everything given in it's parameter.
+greet function is decorated by shout which uppercases everything given in its parameter.
 So it'll uppercase hi + selim + ?
 
-My prediction was incorrect because I thought it will only uppercase the given parameters on \*args and \*\*kwargs. But it includes "hi " as well.
+My prediction was wrong because I thought it would only uppercase the given parameters on \*args and \*\*kwargs. But it includes "hi " as well.
 
 - B7 =
 
@@ -96,7 +96,7 @@ for i, (a, b) in enumerate(zip([1, 2, 3], "ab"), start=1):
     print(i, a * b)
 ```
 
-The code outputs as the code below:
+The output is:
 
 ```python
 1 a
@@ -107,4 +107,4 @@ Normally (if start was not given) i should be 0. But it's given as 1. And (a, b)
 So, for loop will be executed 2 times. First will be i = 1, a = 1, b = a. This outputs 1 a.
 Second iteration: i = 2, a = 2, b = b. This outputs 2 bb.
 
-My prediction was false because I thought string and integer could not be multiplied. And let's say it would, this should output as let's say 2a. But it was false. Integers and strings could be multiplied but not in a mathematical way.
+My prediction was wrong because I thought string and integer could not be multiplied. And let's say it would, this should output as let's say 2a. But it was false. An integer and a string can be multiplied: it repeats the string. But not in a mathematical way.
