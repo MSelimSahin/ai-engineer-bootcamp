@@ -44,6 +44,16 @@ python -m day06.classifier
 python -m pytest
 ```
 
+## Roadmap
+
+| Phase | Topic                                 | Days                      | Status         |
+| ----- | ------------------------------------- | ------------------------- | -------------- |
+| 1     | Python foundations, OOP, testing, Git | day01-day10 + phase1_exam | ✅ Completed   |
+| 2     | Numpy & math for ML                   | day11-                    | 🚧 In progress |
+| 3     | Classical ML (pandas, scikit-learn)   |                           | ⏳ Planned     |
+| 4     | Deep learning (PyTorch)               |                           | ⏳ Planned     |
+| 5     | MLOps & deployment                    |                           | ⏳ Planned     |
+
 ## Built With
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
