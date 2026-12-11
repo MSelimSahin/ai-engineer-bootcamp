@@ -45,6 +45,13 @@ def test_remove_zero():
     inv.remove("a", 3)
     assert inv.stock == {}
 
+def test_remove_invalid_qty():
+    inv = Inventory()
+    inv.add("a", 5)
+    for bad in [0, -2, 1.5, "3"]:
+        with pytest.raises(ValueError, match="integer"):
+            inv.remove("a", bad)
+
 def test_total():
     inv = Inventory()
     inv.add("a", 3).add("b", 3)
