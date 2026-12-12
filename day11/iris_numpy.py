@@ -18,7 +18,6 @@ def fit_centroids_np(X, y):
     return species, centroids
 
 if __name__ == "__main__":
-    header, rows = load_csv("day05/iris.csv")
     X, y = load_iris("day05/iris.csv")
     mask = y == "setosa"
     species, centroids = fit_centroids_np(X, y)
