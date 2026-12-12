@@ -42,17 +42,18 @@ def test_distance(a, b, expected):
     assert distance(np.array(a), np.array(b)) == pytest.approx(expected)
 
 @pytest.mark.parametrize("values, expected", [
-    ([10, 20, 30], [0., 0.5, 1.])
+    ([10, 20, 30], [0., 0.5, 1.]),
+    ([[1, 100], [3, 300], [5, 200]], [[0, 0], [0.5, 1], [1, 0.5]])
 ])
 def test_min_max_scale(values, expected):
-    assert min_max_scale(np.array(values)) == pytest.approx(expected)
+    np.testing.assert_allclose(min_max_scale(np.array(values)), expected)
 
 @pytest.mark.parametrize("a, threshold, expected", [
-    ([1, 5, 3, 8, 2], 3, [5, 8]),
-    ([1, 2, 3], 10, []),
-    ([4, 5, 6], 0, [4, 5, 6]),
-    ([-2, -1, 0, 1], -1, [0, 1]),
-    ([], 5, []),
+    ([1, 5, 3, 8, 2], 3, 2),
+    ([1, 2, 3], 10, 0),
+    ([4, 5, 6], 0, 3),
+    ([-2, -1, 0, 1], -1, 2),
+    ([], 5, 0),
 ])
 def test_count_above(a, threshold, expected):
     assert count_above(np.array(a), threshold) == pytest.approx(expected)
