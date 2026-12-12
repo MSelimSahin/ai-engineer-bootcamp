@@ -7,16 +7,12 @@ from day08.models import NearestCentroidClassifier
 
 def test_load_iris_shapes():
     X, y = load_iris("day05/iris.csv")
-    fit_centroids_np(X, y)
     assert X.shape == (150, 4)
     assert y.shape == (150,)
     assert X.dtype == float
 
 def test_setosa_centroid():
-    _, rows = load_csv("day05/iris.csv")
-    raw = np.array(rows)
-    X = raw[:, :4].astype(float)
-    y = raw[:, -1]
+    X, y = load_iris("day05/iris.csv")
     _, centroids = fit_centroids_np(X, y)
     np.testing.assert_allclose(centroids[0], [5.006, 3.428, 1.462, 0.246], err_msg="It is not the same")
 
