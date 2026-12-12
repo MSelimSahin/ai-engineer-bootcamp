@@ -46,7 +46,5 @@ def min_max_scale(X):
     return result
 
 def count_above(a, threshold):
-    result = a[a > threshold]
+    result = len(a[a > threshold])
     return result
-
-print(count_above(np.array([1, 5, 3, 8, 2]), 3))
