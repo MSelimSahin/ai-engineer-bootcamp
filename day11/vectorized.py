@@ -1,15 +1,15 @@
 import numpy as np
 
-err_msg = "Values must not be empty"
+EMPTY_MSG = "Values must not be empty"
 def mean(values):
     if values.size == 0:
-        raise ValueError(err_msg)
+        raise ValueError(EMPTY_MSG)
     result = values.sum() / len(values)
     return result
 
 def variance(values):
     if values.size == 0:
-        raise ValueError(err_msg)
+        raise ValueError(EMPTY_MSG)
     calculated_mean = mean(values)
     total = ((values - calculated_mean) ** 2).sum()
     result = total / len(values)
@@ -17,7 +17,7 @@ def variance(values):
 
 def std(values):
     if values.size == 0:
-        raise ValueError(err_msg)
+        raise ValueError(EMPTY_MSG)
     result = variance(values) ** 0.5
     return result
 
@@ -25,7 +25,7 @@ def dot(a, b):
     if len(a) != len(b):
         raise ValueError(f"Length mismatch: {len(a)} vs {len(b)}")
     if len(a) == 0 or len(b) == 0:
-        raise ValueError(err_msg)
+        raise ValueError(EMPTY_MSG)
     result = (a * b).sum()
     return result
 
