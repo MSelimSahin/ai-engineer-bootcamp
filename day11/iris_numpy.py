@@ -2,12 +2,15 @@ import numpy as np
 
 from day05.iris_analysis import load_csv
 
-def load_iris(path):
-    _, rows = load_csv(path)
+def rows_to_arrays(rows):
     raw = np.array(rows)
-    X = raw[:, :4].astype(float)
+    X = raw[:, :-1].astype(float)
     y = raw[:, -1]
     return X, y
+
+def load_iris(path):
+    _, rows = load_csv(path)
+    return rows_to_arrays(rows)
 
 def fit_centroids_np(X, y):
     if len(X) != len(y):
